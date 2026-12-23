@@ -1,0 +1,78 @@
+# Web 工作台：服务器与本机均使用 PostgreSQL，连接信息取环境变量。
+web:
+  host: 127.0.0.1
+  port: 8770
+  title: 时列 · 个人工作台
+  table_prefix: workspace
+  export_dir: data/local/exports
+  stages_dir: output/stages
+  max_body_bytes: 2097152
+  max_import_bytes: 33554432
+  private_backup_max_bytes: 67108864
+  max_markdown_bytes: 262144
+  markdown_chunk_size: 1500
+  search_limit: 10
+  session_hours: 12
+  remember_days: 30
+  rate_limit_per_minute: 120
+  # Bound active IP keys and accepted request timestamps, not account count.
+  rate_limit_max_clients: 4096
+  rate_limit_max_events: 131072
+  # 数据库连接池上限：默认 8；0 表示每事务新建连接（测试隔离用）。
+  db_pool_size: 8
+  # 保留的空闲连接数；不超过上限，避免突发流量后反复建连。
+  db_pool_min_size: 8
+  # 池满时的最长等待秒数；同步接口在工作线程中执行，瞬时并发不应直接失败。
+  db_pool_wait_seconds: 5
+  # 登录失败限速：同一客户端地址在窗口内失败达到上限后返回 429；成功登录清零。
+  login_max_failures: 10
+  login_window_seconds: 300
+  chat:
+    greeting: 你好，我可以检索知识与技术文档；需要写入时会引导你确认。
+    write_hint: 尚未执行写入。请前往资料入库或Agent工作室，核对内容后人工确认。
+  # 提示词优化：只在用户点击时调用一次模型；不自动触发、不写库。
+  prompt_optimizer:
+    max_input_chars: 4000
+    max_tokens: 800
+    timeout_seconds: 25
+  # AI 共创：每轮调用一次模型更新草稿；确认前不落库，心愿保存走私密接口。
+  cocreate:
+    # 规划在 1200 下 20 次有 2 次 finish_reason=length（内部重试后成功，成功样本最高 1097）。
+    # 2048 给规划推理留余量；心愿实测最高 392，同样安全。
+    max_tokens: 2048
+    # 平行人生一次生成三条路线；20 次真实矩阵在 4096 下最高成功用到 3759 completion tokens，
+    # 仍有 1/20 格式失败。6144 留出余量，同时提示词要求更紧凑；仍须通过 JSON 校验，失败不改草稿。
+    judge_max_tokens: 4096
+    parallel_max_tokens: 6144
+    # 真实实测：三路线生成单次耗时约 37–40s+，40s 超时两次重试共 80s 后失败。
+    parallel_timeout_seconds: 100
+    timeout_seconds: 40
+    max_messages: 30
+    max_tasks: 30
+    max_wishes: 30
+  # Boss 直聘投递同步与自动动作：动作必须人工确认；额度按自然日统计。
+  boss:
+    # 每日动作上限（打招呼 / 回复分开计），触顶后拒绝新提案。
+    daily_greet_limit: 20
+    daily_reply_limit: 50
+    # 「今日额度」按此时区算自然日，与求职周报保持一致。
+    timezone_offset_minutes: 480
+    # 话术生成：与社区 AI 摘要同档，避免抢占共享额度。
+    script_concurrency: 2
+    script_timeout_seconds: 20
+    script_max_tokens: 512
+    # 实测 deepseek 的 reasoning 会吃掉 376–785 token，默认关闭思考；
+    # 只对精确匹配的 DeepSeek 模型发送该字段，provider 表示交回厂商默认。
+    script_deepseek_thinking: disabled
+llm:
+  timeout_seconds: 25
+  max_tokens: 800
+  test_timeout_seconds: 12
+  connection_file: data/local/llm-connection.json
+
+operations:
+  profile: local
+  readiness_timeout_seconds: 3
+  schema_verify_timeout_ms: 3000
+  schema_lock_timeout_ms: 5000
+  schema_migration_timeout_ms: 60000

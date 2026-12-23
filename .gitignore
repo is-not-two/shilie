@@ -1,0 +1,34 @@
+# 环境与密钥（禁止入库）
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+pytest-of-*/
+build/
+dist/
+
+# 前端构建依赖/产物（shilie/.gitignore 还有前端局部规则）
+node_modules/
+shilie/dist/
+src/rag_tech_retriever/api/static/vue/
+
+# 本地数据与运行产物
+data/local/
+data/public/
+output/
+*.log
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

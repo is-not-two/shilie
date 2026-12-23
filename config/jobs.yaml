@@ -1,0 +1,64 @@
+jobs:
+  max_profile_bytes: 262144
+  max_analysis_bytes: 1048576
+  max_model_context_chars: 30000
+  model_timeout_seconds: 25
+  max_tokens: 1800
+  # 求职漏斗：本周投递目标；只做统计口径，不产生考核结论。
+  funnel:
+    weekly_application_target: 5
+  # 简历上传：文件仅存本机私密目录，公开记录只留元数据；正文以解析后文本为准。
+  max_resume_bytes: 10485760
+  max_resume_chars: 100000
+  # 扫描件/图片 OCR：依赖可选安装（pip install -e ".[ocr]"）；未安装时文本版仍可用。
+  ocr:
+    enabled: true
+    min_text_chars: 40      # PDF 文本层低于该长度时尝试 OCR
+    max_pages: 20           # 单次最多识别页数，防止超大 PDF 拖垮服务
+  # 规则只辅助提取，不给出“满足岗位/具备能力”的自动结论。
+  taxonomy:
+    - {name: Python, aliases: [Python, Python3]}
+    - {name: FastAPI, aliases: [FastAPI]}
+    - {name: PostgreSQL, aliases: [PostgreSQL, Postgres]}
+    - {name: pgvector, aliases: [pgvector]}
+    - {name: MySQL, aliases: [MySQL]}
+    - {name: Redis, aliases: [Redis]}
+    - {name: Docker, aliases: [Docker, Dockerfile]}
+    - {name: Linux, aliases: [Linux]}
+    - {name: RAG, aliases: [RAG, 检索增强生成]}
+    - {name: LangGraph, aliases: [LangGraph]}
+    - {name: LangChain, aliases: [LangChain]}
+    - {name: MCP, aliases: [MCP]}
+    - {name: Agent, aliases: [Agent, 智能体]}
+    - {name: Java, aliases: [Java]}
+    - {name: JavaScript, aliases: [JavaScript, JS]}
+    - {name: TypeScript, aliases: [TypeScript, TS]}
+    - {name: Git, aliases: [Git]}
+    - {name: CI/CD, aliases: [CI/CD, 持续集成]}
+    # 2026-11-03 真实 JD 初核补齐的高频技术词；别名只用于原文命中，不推断个人能力。
+    - {name: Django, aliases: [Django]}
+    - {name: Flask, aliases: [Flask]}
+    - {name: Celery, aliases: [Celery]}
+    - {name: LLM, aliases: [LLM, 大模型, 大语言模型]}
+    - {name: Kubernetes, aliases: [Kubernetes, K8s]}
+    - {name: SQLAlchemy, aliases: [SQLAlchemy]}
+    - {name: MongoDB, aliases: [MongoDB, Mongo]}
+    - {name: Kafka, aliases: [Kafka]}
+    - {name: RabbitMQ, aliases: [RabbitMQ]}
+    - {name: Nginx, aliases: [Nginx]}
+    - {name: PyTorch, aliases: [PyTorch, torch]}
+    - {name: Spring Boot, aliases: [Spring Boot, SpringBoot, Spring-Boot]}
+    - {name: React, aliases: [React, React.js, ReactJS]}
+    - {name: Vue, aliases: [Vue, Vue.js, VueJS, Vue3]}
+    - {name: Elasticsearch, aliases: [Elasticsearch, ElasticSearch, ES]}
+    - {name: ClickHouse, aliases: [ClickHouse, Clickhouse]}
+    - {name: Dify, aliases: [Dify]}
+    - {name: LlamaIndex, aliases: [LlamaIndex, Llama Index]}
+    - {name: Prompt Engineering, aliases: [Prompt Engineering, Prompt工程, 提示词工程]}
+    - {name: Context Engineering, aliases: [Context Engineering, 上下文工程]}
+    - {name: Function Calling, aliases: [Function Calling, Function Call, 函数调用, Tool Calling]}
+    - {name: ReAct, aliases: [ReAct]}
+    - {name: Neo4j, aliases: [Neo4j]}
+    - {name: FAISS, aliases: [FAISS]}
+    - {name: vLLM, aliases: [vLLM]}
+    - {name: Playwright, aliases: [Playwright]}

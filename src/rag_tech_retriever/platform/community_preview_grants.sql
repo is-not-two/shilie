@@ -1,0 +1,10 @@
+BEGIN;
+GRANT USAGE ON SCHEMA community TO shilie_app;
+GRANT SELECT ON community.members, community.sessions, community.posts, community.invitations, community.public_topics, community.public_files TO shilie_app;
+GRANT UPDATE(display_name) ON community.members TO shilie_app;
+GRANT INSERT,DELETE,UPDATE(expires_at) ON community.sessions TO shilie_app;
+GRANT DELETE ON community.invitations TO shilie_app;
+GRANT INSERT,UPDATE(request_id,state,score,version,published_at) ON community.posts TO shilie_app;
+GRANT INSERT ON community.reviews TO shilie_app;
+GRANT EXECUTE ON FUNCTION community.submit_post(bytea,uuid,text,text) TO shilie_app;
+COMMIT;

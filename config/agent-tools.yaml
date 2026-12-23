@@ -1,0 +1,88 @@
+# Server-admin configuration, never writable through the browser.
+skills_dir: data/local/skills
+limits:
+  max_steps: 6
+  max_calls: 12
+  max_tools: 32
+  timeout_seconds: 30
+  max_result_chars: 16000
+  max_skill_bytes: 65536
+  max_tokens: 1500
+  run_timeout_seconds: 120
+  max_context_chars: 120000
+  max_evidence_chars: 3000
+# No service is contacted until explicitly configured, trusted and enabled.
+# servers:
+#   docs:
+#     transport: streamable_http
+#     url: https://HOST/mcp
+#     enabled: true
+#     trusted: true
+#     headers_env: {Authorization: MCP_DOCS_AUTHORIZATION}
+#     allow_tools: [search]
+#     readonly_tools: [search]
+# Local stdio: command/args/env_refs are configured by the server administrator,
+# not accepted from API request bodies. Unknown/write tools require confirmation.
+servers: {}
+# 联网搜索：固定供应商端点，不接受用户 URL。bing 适合当前服务器网络；
+# duckduckgo 无需密钥；tavily 需要 TAVILY_API_KEY（环境变量，不写入仓库）。
+web_search:
+  enabled: true
+  provider: bing
+  api_key_env: TAVILY_API_KEY
+  timeout_seconds: 10
+  max_results: 5
+# 管理员定义的 HTTP 工具：固定 HTTPS 主机，参数只能填入模板，不能改 URL/方法/请求头。
+# http_tools:
+#   github_search:
+#     description: 搜索公开 GitHub 仓库
+#     url: https://api.github.com/search/repositories
+#     method: GET
+#     query: {q: "{query}", per_page: "{limit}"}
+#     headers_env: {Accept: GITHUB_ACCEPT, Authorization: GITHUB_TOKEN}
+#     read_only: true
+#     timeout_seconds: 10
+#     input_schema:
+#       type: object
+#       properties:
+#         query: {type: string, minLength: 1, maxLength: 200}
+#         limit: {type: integer, minimum: 1, maximum: 20}
+#       required: [query]
+#       additionalProperties: false
+http_tools: {}
+# 代码工作区：根目录只能在这里登记，模型不能自选路径。
+# Agent 通过 workspace.root 引用这里的标识；写操作默认每次都要人工确认。
+# 所有写入先备份到 data/local/code-backups/ 再原子替换，并回传 diff。
+code:
+  enabled: true
+  roots:
+    shilie:
+      title: 知步主仓库
+      path: .
+      writable: true
+    # 只读示例：登记后可让 Agent 读相邻仓库，但不能改。
+    # labs:
+    #   title: 实验目录
+    #   path: ../labs
+    #   writable: false
+  max_read_bytes: 200000
+  max_write_bytes: 200000
+  max_entries: 2000
+  max_results: 200
+  max_output_chars: 12000
+  # 命令执行默认关闭；打开后只允许下列前缀，且不经 shell 解释。
+  shell:
+    enabled: false
+    timeout_seconds: 60
+    allow:
+      - python -m pytest
+      - python -m ruff
+      - ruff check
+      - git status
+      - git diff
+      - git log
+      - git show
+      - node --check
+github:
+  timeout_seconds: 60
+  max_bytes: 52428800
