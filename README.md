@@ -101,6 +101,7 @@ docs/                     架构、专注版体验账号与数据库说明
 
 - 先读 [CONTRIBUTING.md](CONTRIBUTING.md)；
 - 使用问题、功能想法与方案讨论：欢迎到 [GitHub Discussions](https://github.com/is-not-two/shilie/discussions)（Issue 用于可复现缺陷与明确任务）；
+- 共同维护者/共同管理员**不设人数上限**，欢迎在 Discussions 自荐；详见 [CONTRIBUTING.md](CONTRIBUTING.md)；
 - 可先从 `good first issue`、小 bug、文档与测试改进入手；
 - 提交前请确认**没有提交密钥、真实服务器地址、个人账号、邀请码或私有数据**；
 - 参与本项目即表示同意遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)；

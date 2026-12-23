@@ -49,3 +49,7 @@ CI 在 `ubuntu-24.04` 上运行 `scripts/ci_gate.py`，不依赖数据库与 Doc
 ## 许可
 
 提交 PR 即表示你的贡献按本仓库 [MIT License](LICENSE) 授权，且你确认有权提交这些代码。
+
+## 维护者与共同管理员
+
+项目欢迎多位共同维护者和共同管理员，**不设人数上限**。持续贡献、熟悉关键路径、遵守行为准则的参与者可以在 GitHub Discussions 自荐或由现有维护者推荐；我会按贡献与信任逐步授予 Write / Maintain / Admin。新任维护者会同步加入 `.github/CODEOWNERS`，以便参与关键路径审核。
