@@ -1,0 +1,14 @@
+# 默认所有改动需仓库维护者审核；新增核心维护者时在此或通过组织团队扩展。
+* @is-not-two
+
+# 关键路径显式列出，便于后续按维护者/团队拆分审查责任。
+/.github/ @is-not-two
+/scripts/ci_gate.py @is-not-two
+/scripts/focus_trial_admin.py @is-not-two
+/src/rag_tech_retriever/api/main.py @is-not-two
+/src/rag_tech_retriever/api/auth.py @is-not-two
+/src/rag_tech_retriever/api/routes/focus_trial.py @is-not-two
+/src/rag_tech_retriever/platform/focus_trial.py @is-not-two
+/src/rag_tech_retriever/platform/focus_trial.sql @is-not-two
+/src/rag_tech_retriever/platform/private_store.py @is-not-two
+/src/rag_tech_retriever/platform/record_store.py @is-not-two
